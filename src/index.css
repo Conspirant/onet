@@ -1,0 +1,452 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* THE VOID - Pure darkness */
+    --background: 0 0% 0%;
+    --foreground: 40 10% 92%;
+
+    /* Bone white with warmth */
+    --card: 0 0% 3%;
+    --card-foreground: 40 10% 92%;
+
+    --popover: 0 0% 2%;
+    --popover-foreground: 40 10% 92%;
+
+    /* Blood red for urgency */
+    --primary: 0 85% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Muted void */
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 40 10% 70%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 50%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 40 10% 92%;
+
+    /* Danger - deeper blood */
+    --destructive: 0 90% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 10%;
+    --ring: 0 85% 55%;
+
+    --radius: 0rem;
+
+    /* Custom tokens for this project */
+    --void: 0 0% 0%;
+    --bone: 40 10% 92%;
+    --bone-dim: 40 5% 60%;
+    --blood: 0 85% 55%;
+    --blood-glow: 0 100% 40%;
+    --ember: 15 90% 50%;
+
+    /* Sidebar - not used but required */
+    --sidebar-background: 0 0% 2%;
+    --sidebar-foreground: 40 10% 92%;
+    --sidebar-primary: 0 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 40 10% 92%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 0 85% 55%;
+  }
+
+  .dark {
+    /* Same as light - the void is always dark */
+    --background: 0 0% 0%;
+    --foreground: 40 10% 92%;
+    --card: 0 0% 3%;
+    --card-foreground: 40 10% 92%;
+    --popover: 0 0% 2%;
+    --popover-foreground: 40 10% 92%;
+    --primary: 0 85% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 40 10% 70%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 50%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 40 10% 92%;
+    --destructive: 0 90% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 15%;
+    --input: 0 0% 10%;
+    --ring: 0 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    @apply bg-background text-foreground min-h-screen overflow-hidden;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* CSS Background removed in favor of React Component for better control */
+
+
+  @keyframes bgPulse {
+    0% {
+      opacity: 0.8;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-foreground;
+  }
+}
+
+@layer components {
+
+  /* The sacred sentence container */
+  .sentence-container {
+    @apply relative;
+  }
+
+  /* Breathing animation for the sentence */
+  .sentence-breathing {
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  /* Screen shake for urgency */
+  .screen-shake {
+    animation: shake 0.1s ease-in-out infinite;
+  }
+
+  /* Violent screen shake for catastrophic state */
+  .screen-shake-violent {
+    animation: shakeViolent 0.08s ease-in-out infinite;
+  }
+
+  /* Void flash effect */
+  .void-flash {
+    animation: voidFlash 1.5s ease-out forwards;
+  }
+
+  /* Pulsing glow for the edit state */
+  .edit-glow {
+    box-shadow: 0 0 60px hsl(var(--blood) / 0.3),
+      0 0 120px hsl(var(--blood) / 0.15),
+      inset 0 0 30px hsl(var(--blood) / 0.05);
+  }
+
+  /* Observer counter style */
+  .observer-count {
+    @apply text-muted-foreground text-xs tracking-[0.3em] uppercase;
+    text-shadow: 0 0 20px hsl(var(--bone) / 0.3);
+  }
+
+  /* Observer pulse animation */
+  .observer-pulse {
+    animation: observerPulse 0.8s ease-out;
+  }
+
+  .observer-number {
+    display: inline-block;
+    min-width: 1.5em;
+    text-align: right;
+  }
+
+  /* Timer critical state */
+  .timer-critical {
+    @apply text-primary;
+    animation: pulse 0.5s ease-in-out infinite;
+    text-shadow: 0 0 30px hsl(var(--blood)),
+      0 0 60px hsl(var(--blood) / 0.5);
+  }
+
+  /* Timer catastrophic state - final 3 seconds */
+  .timer-catastrophic {
+    @apply text-primary;
+    animation: pulseCatastrophic 0.25s ease-in-out infinite;
+    text-shadow: 0 0 50px hsl(var(--blood)),
+      0 0 100px hsl(var(--blood)),
+      0 0 150px hsl(var(--blood) / 0.5);
+  }
+
+  /* Critical red vignette */
+  .critical-vignette {
+    background: radial-gradient(ellipse at center, transparent 60%, hsl(var(--blood) / 0.05) 100%);
+    animation: vignetteFlicker 1s ease-in-out infinite;
+  }
+
+  /* Catastrophic red vignette - intense */
+  .catastrophic-vignette {
+    background: radial-gradient(ellipse at center, transparent 40%, hsl(var(--blood) / 0.1) 70%, hsl(var(--blood) / 0.3) 100%);
+    animation: vignettePulse 0.5s ease-in-out infinite;
+  }
+
+  /* Sentence dissolve effect */
+  .sentence-dissolve {
+    opacity: 0.3;
+    filter: blur(2px);
+  }
+
+  .char-dissolve {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+    filter: blur(4px);
+  }
+
+  .char-stable {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+
+  /* Submit button void state */
+  .btn-submit {
+    @apply relative overflow-hidden transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--blood)) 0%, hsl(var(--blood-glow)) 100%);
+    box-shadow: 0 0 40px hsl(var(--blood) / 0.4),
+      0 4px 20px hsl(var(--void) / 0.8);
+  }
+
+  .btn-submit:hover {
+    box-shadow: 0 0 60px hsl(var(--blood) / 0.6),
+      0 0 100px hsl(var(--blood) / 0.3),
+      0 8px 30px hsl(var(--void) / 0.9);
+    transform: translateY(-2px);
+  }
+
+  .btn-submit:active {
+    transform: translateY(0);
+  }
+
+  .btn-submit:disabled {
+    @apply opacity-30 cursor-not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+@layer utilities {
+
+  /* Keyframes */
+  @keyframes breathe {
+
+    0%,
+    100% {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 1;
+      transform: scale(1.005);
+    }
+  }
+
+  @keyframes shake {
+
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+
+    25% {
+      transform: translateX(-1px) rotate(-0.25deg);
+    }
+
+    75% {
+      transform: translateX(1px) rotate(0.25deg);
+    }
+  }
+
+  @keyframes shakeViolent {
+
+    0%,
+    100% {
+      transform: translateX(0) translateY(0);
+    }
+
+    20% {
+      transform: translateX(-8px) translateY(2px) rotate(-1deg);
+    }
+
+    40% {
+      transform: translateX(6px) translateY(-3px) rotate(0.5deg);
+    }
+
+    60% {
+      transform: translateX(-6px) translateY(1px) rotate(-0.5deg);
+    }
+
+    80% {
+      transform: translateX(8px) translateY(-2px) rotate(1deg);
+    }
+  }
+
+  @keyframes galaxyRotate {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes voidFlash {
+    0% {
+      opacity: 1;
+      background: hsl(var(--void));
+    }
+
+    30% {
+      opacity: 1;
+      background: hsl(var(--void));
+    }
+
+    100% {
+      opacity: 0;
+      background: hsl(var(--void));
+      pointer-events: none;
+    }
+  }
+
+  @keyframes pulse {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes pulseCatastrophic {
+
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.7;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes vignetteFlicker {
+
+    0%,
+    100% {
+      opacity: 0.8;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes vignettePulse {
+
+    0%,
+    100% {
+      opacity: 0.9;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes observerPulse {
+    0% {
+      transform: scale(1);
+      text-shadow: 0 0 20px hsl(var(--bone) / 0.3);
+    }
+
+    50% {
+      transform: scale(1.1);
+      text-shadow: 0 0 30px hsl(var(--bone) / 0.6);
+    }
+
+    100% {
+      transform: scale(1);
+      text-shadow: 0 0 20px hsl(var(--bone) / 0.3);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+}
